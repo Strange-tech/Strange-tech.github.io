@@ -1,0 +1,62 @@
+---
+layout: default
+title: Portfolio
+navbar_title: Portfolio
+permalink: /portfolio/
+---
+<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+<main class="work-list">
+  <h1>Portfolio</h1>
+  {% for project in site.data.portfolio %}
+  {% assign initial = project.stages | where: 'selected', true | first %}
+  <article class="work-card bg-white shadow-sm rounded-xl" aria-labelledby="work-{{ forloop.index }}">
+    <div class="work-copy">
+      <p class="work-field">{{ project.field | escape }}</p>
+      <h2 id="work-{{ forloop.index }}">{{ project.title | escape }}</h2>
+      <p>{{ project.summary | escape }}</p>
+      <p>{{ project.detail | escape }}</p>
+      <div class="work-links">
+        <a class="work-demo" href="{{ project.demo | escape }}">Open gallery <span aria-hidden="true">↗</span></a>
+        <a class="work-code" href="{{ project.code | escape }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+      </div>
+    </div>
+    <div class="work-study">
+      <div class="work-pair">
+        <figure>
+          <img src="{{ project.photo | relative_url }}" alt="{{ project.alt | escape }}" width="520" height="600">
+          <figcaption>Photograph</figcaption>
+        </figure>
+        <figure>
+          <img class="work-sketch" src="{{ initial.src | relative_url }}" alt="Pen sketch of the same tree" width="1200" height="1320">
+          <figcaption aria-live="polite">Sketch · {{ initial.label }} strokes</figcaption>
+        </figure>
+      </div>
+      <div class="work-controls" role="group" aria-label="Preview sketch by stroke count">
+        <span>Strokes</span>
+        <div>
+          {% for stage in project.stages %}
+          <button type="button" aria-pressed="{% if stage.selected %}true{% else %}false{% endif %}"
+                  data-preview="{{ stage.src | relative_url }}">{{ stage.label | escape }}</button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</main>
+<script>
+  document.querySelectorAll('.work-study').forEach(function (study) {
+    const buttons = study.querySelectorAll('button[data-preview]');
+    const image = study.querySelector('.work-sketch');
+    const caption = image.nextElementSibling;
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        buttons.forEach(function (item) {
+          item.setAttribute('aria-pressed', String(item === button));
+        });
+        image.src = button.dataset.preview;
+        caption.textContent = 'Sketch · ' + button.textContent + ' strokes';
+      });
+    });
+  });
+</script>

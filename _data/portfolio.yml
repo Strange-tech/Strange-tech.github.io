@@ -1,0 +1,22 @@
+- title: SketchTree
+  field: Computer graphics
+  summary: >-
+    SketchTree turns a single tree photograph into a pen drawing. A 3D model
+    guides the placement of branches, overlapping leaves and shadows.
+  detail: >-
+    Explore 15 trees, change the stroke count or replay the drawing one leaf
+    cluster at a time.
+  demo: https://strange-tech.github.io/SketchTree/
+  code: https://github.com/Strange-tech/SketchTree
+  photo: /assets/images/portfolio/sketchtree/photo.jpg
+  alt: A leafy green tree with a slender, branching trunk
+  stages:
+    - label: "100"
+      src: /assets/images/portfolio/sketchtree/100.png
+    - label: "500"
+      src: /assets/images/portfolio/sketchtree/500.png
+    - label: "1,000"
+      src: /assets/images/portfolio/sketchtree/1000.png
+      selected: true
+    - label: Unlimited
+      src: /assets/images/portfolio/sketchtree/unlimited.png
