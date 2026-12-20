@@ -27,7 +27,18 @@ permalink: /portfolio/
           <figcaption>Photograph</figcaption>
         </figure>
         <figure>
-          <img class="work-sketch" src="{{ initial.src | relative_url }}" alt="Pen sketch of the same tree" width="1200" height="1320">
+          <div class="work-playback">
+            <video class="work-ink" width="800" height="880" autoplay muted playsinline loop
+                   src="{{ initial.clip | relative_url }}" poster="{{ initial.src | relative_url }}"
+                   aria-label="A tree sketch drawn in layers, from the trunk and outline to shading and leaf details"></video>
+            <img class="work-sketch" src="{{ initial.src | relative_url }}" hidden alt="Finished pen sketch of the same tree" width="1200" height="1320">
+            <button class="work-toggle" type="button" hidden aria-label="Pause drawing" title="Pause drawing">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path class="work-pause-icon" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/>
+                <path class="work-play-icon" d="M5 3v14l12-7z"/>
+              </svg>
+            </button>
+          </div>
           <figcaption aria-live="polite">Sketch · {{ initial.label }} strokes</figcaption>
         </figure>
       </div>
@@ -36,7 +47,7 @@ permalink: /portfolio/
         <div>
           {% for stage in project.stages %}
           <button type="button" aria-pressed="{% if stage.selected %}true{% else %}false{% endif %}"
-                  data-preview="{{ stage.src | relative_url }}">{{ stage.label | escape }}</button>
+                  data-preview="{{ stage.src | relative_url }}" data-clip="{{ stage.clip | relative_url }}">{{ stage.label | escape }}</button>
           {% endfor %}
         </div>
       </div>
@@ -47,14 +58,68 @@ permalink: /portfolio/
 <script>
   document.querySelectorAll('.work-study').forEach(function (study) {
     const buttons = study.querySelectorAll('button[data-preview]');
-    const image = study.querySelector('.work-sketch');
-    const caption = image.nextElementSibling;
+    const video = study.querySelector('.work-ink');
+    const fallback = study.querySelector('.work-sketch');
+    const toggle = study.querySelector('.work-toggle');
+    const caption = video.closest('figure').querySelector('figcaption');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let shouldPlay = !reduced.matches;
+    video.muted = true;
+
+    function syncButton() {
+      const label = video.paused ? 'Play drawing' : 'Pause drawing';
+      toggle.setAttribute('aria-label', label);
+      toggle.title = label;
+      toggle.classList.toggle('is-paused', video.paused);
+    }
+
+    function showStill() {
+      video.hidden = true;
+      fallback.hidden = false;
+      toggle.hidden = true;
+    }
+
+    function play() {
+      const attempt = video.play();
+      if (attempt) attempt.catch(function (error) {
+        if (error.name !== 'AbortError') syncButton();
+      });
+    }
+
+    function applyPlayback() {
+      video.autoplay = shouldPlay;
+      if (shouldPlay) play();
+      else video.pause();
+      syncButton();
+    }
+
+    video.addEventListener('error', showStill);
+    video.addEventListener('play', syncButton);
+    video.addEventListener('pause', syncButton);
+    toggle.addEventListener('click', function () {
+      shouldPlay = video.paused;
+      applyPlayback();
+    });
+    if (reduced.addEventListener) reduced.addEventListener('change', function () {
+      shouldPlay = !reduced.matches;
+      applyPlayback();
+    });
+    toggle.hidden = false;
+    if (video.error) showStill();
+    else applyPlayback();
+
     buttons.forEach(function (button) {
       button.addEventListener('click', function () {
+        if (button.getAttribute('aria-pressed') === 'true') return;
         buttons.forEach(function (item) {
           item.setAttribute('aria-pressed', String(item === button));
         });
-        image.src = button.dataset.preview;
+        video.hidden = false;
+        fallback.hidden = true;
+        toggle.hidden = false;
+        video.poster = fallback.src = button.dataset.preview;
+        video.src = button.dataset.clip;
+        applyPlayback();
         caption.textContent = 'Sketch · ' + button.textContent + ' strokes';
       });
     });

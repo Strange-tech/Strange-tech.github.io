@@ -13,10 +13,14 @@
   stages:
     - label: "100"
       src: /assets/images/portfolio/sketchtree/100.png
+      clip: /assets/images/portfolio/sketchtree/100.mp4
     - label: "500"
       src: /assets/images/portfolio/sketchtree/500.png
+      clip: /assets/images/portfolio/sketchtree/500.mp4
     - label: "1,000"
       src: /assets/images/portfolio/sketchtree/1000.png
-      selected: true
+      clip: /assets/images/portfolio/sketchtree/1000.mp4
     - label: Unlimited
       src: /assets/images/portfolio/sketchtree/unlimited.png
+      clip: /assets/images/portfolio/sketchtree/unlimited.mp4
+      selected: true

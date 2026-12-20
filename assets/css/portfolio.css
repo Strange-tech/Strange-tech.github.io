@@ -70,13 +70,33 @@
   gap: 1rem;
 }
 .work-pair figure { min-width: 0; margin: 0; }
-.work-pair img {
+.work-pair img, .work-ink {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 10 / 11;
   object-fit: contain;
 }
+.work-playback { position: relative; }
+.work-playback [hidden] { display: none; }
+.work-toggle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d5e4dc;
+  border-radius: 50%;
+  background: #f3f8f5;
+  color: #09634f;
+  cursor: pointer;
+}
+.work-toggle:hover { background: #e1eee8; }
+.work-toggle svg { width: 15px; height: 15px; fill: currentColor; }
+.work-toggle .work-play-icon, .work-toggle.is-paused .work-pause-icon { display: none; }
+.work-toggle.is-paused .work-play-icon { display: block; }
 .work-pair figcaption {
   color: #507162;
   text-align: center;
