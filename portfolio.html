@@ -11,10 +11,10 @@ permalink: /portfolio/
   {% assign initial = project.stages | where: 'selected', true | first %}
   <article class="work-card bg-white shadow-sm rounded-xl" aria-labelledby="work-{{ forloop.index }}">
     <div class="work-copy">
-      <p class="work-field">{{ project.field | escape }}</p>
+      {% if project.field %}<p class="work-field">{{ project.field | escape }}</p>{% endif %}
       <h2 id="work-{{ forloop.index }}">{{ project.title | escape }}</h2>
       <p>{{ project.summary | escape }}</p>
-      <p>{{ project.detail | escape }}</p>
+      {% if project.detail %}<p>{{ project.detail | escape }}</p>{% endif %}
       <div class="work-links">
         <a class="work-demo" href="{{ project.demo | escape }}">Open gallery <span aria-hidden="true">↗</span></a>
         <a class="work-code" href="{{ project.code | escape }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
